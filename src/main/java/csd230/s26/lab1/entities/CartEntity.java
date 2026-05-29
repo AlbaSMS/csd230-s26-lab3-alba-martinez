@@ -3,9 +3,11 @@ package csd230.s26.lab1.entities;
 import jakarta.persistence.*;
 import java.util.LinkedHashSet;
 import java.util.Set;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.JoinColumn;
 
 @Entity
-@Table(name = "carts")
+@Table(name = "cart_entity")
 public class CartEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,11 +32,17 @@ public class CartEntity {
         product.getCarts().add(this);
     }
 
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private UserEntity user;
+
     // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public Set<ProductEntity> getProducts() { return products; }
     public void setProducts(Set<ProductEntity> products) { this.products = products; }
+    public UserEntity getUser() { return user; }
+    public void setUser(UserEntity user) { this.user = user; }
 
     @Override
     public String toString() {

@@ -1,13 +1,24 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<!-- Add the Spring Security Extras namespace -->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head><title>Your Shopping Cart</title></head>
 <body>
+<div style="float:right">
+    <!-- Display logged-in user -->
+    Logged in as: <span sec:authentication="name">User</span>
+
+    <!-- Logout Form (Must be POST for security) -->
+    <form th:action="@{/logout}" method="post" style="display:inline;">
+        <input type="submit" value="Sign Out"/>
+    </form>
+</div>
 <h1>Your Shopping Cart</h1>
-<div th:if="${cart.products.empty}">
+<div th:if="${#lists.isEmpty(cart.products)}">
     <p>Your cart is empty. <a th:href="@{/books}">Go shopping!</a></p>
 </div>
 
-<table border="1" th:unless="${cart.products.empty}">
+<table border="1" th:unless="${#lists.isEmpty(cart.products)}">
     <thead>
     <tr>
         <th>Item</th>
